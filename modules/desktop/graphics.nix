@@ -9,6 +9,9 @@
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
+
+    # Fucking bug
+    extraPackages = [ pkgs-unstable.libglvnd ];
   };
 
   services.xserver.videoDrivers = [ "nvidia" ];

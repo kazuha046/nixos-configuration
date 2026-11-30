@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs-unstable, ... }:
 
 {
   users.users.mrkir = {
@@ -17,9 +17,10 @@
       "libvirtd"
       "kvm"
       "video"
+      "gamemode"
     ];
 
-    shell = pkgs.fish;
+    shell = pkgs-unstable.fish;
   };
 
   programs.fish.enable = true;

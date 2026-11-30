@@ -35,6 +35,7 @@
     ../../modules/programs/aagl.nix
     ../../modules/programs/obs.nix
     ../../modules/programs/koala-clash.nix
+    ../../modules/programs/gamemode.nix
 
     ../../modules/services/keyring.nix
     ../../modules/services/xwayland.nix
