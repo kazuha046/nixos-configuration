@@ -7,6 +7,7 @@
 
     nixcord.url = "github:kaylorben/nixcord";
     handy.url = "github:cjpais/Handy";
+
     craftapps.url = "github:olafkfreund/nix-craftapps";
     noctalia.url = "github:noctalia-dev/noctalia";
     koala-clash.url = "github:kazuha046/koala-clash-nix";

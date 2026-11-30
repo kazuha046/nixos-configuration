@@ -109,6 +109,7 @@
       steam-run
       gamescope
       r2modman
+      rimsort
 
       (pineconemc.override {
         gamemodeSupport = true;
