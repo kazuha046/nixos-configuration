@@ -11,6 +11,13 @@
     }
     {
       command = [
+        "sh"
+        "-c"
+        "while ! busctl --user status org.gnome.Mutter.ScreenCast >/dev/null 2>&1; do sleep 0.2; done; systemctl --user restart xdg-desktop-portal-gnome xdg-desktop-portal"
+      ];
+    }
+    {
+      command = [
         "wl-paste"
         "--type"
         "text"
