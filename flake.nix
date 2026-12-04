@@ -2,7 +2,7 @@
   description = "NixOS configuration with Home Manager by Kazuha046";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     nixcord.url = "github:kaylorben/nixcord";
@@ -14,7 +14,7 @@
     happ.url = "github:kazuha046/happ-nix";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -61,7 +61,7 @@
     };
 
     aagl = {
-      url = "github:ezKEa/aagl-gtk-on-nix/release-26.05";
+      url = "github:ezKEa/aagl-gtk-on-nix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -79,7 +79,14 @@
 
       pkgs-unstable = import nixpkgs-unstable {
         inherit system;
-        config.allowUnfree = true;
+
+        config = {
+          allowUnfree = true;
+
+          permittedInsecurePackages = [
+            "rider-2026.2.4"
+          ];
+        };
       };
     in
     {

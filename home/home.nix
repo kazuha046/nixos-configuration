@@ -46,7 +46,7 @@
   home.username = "mrkir";
   home.homeDirectory = "/home/mrkir";
 
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   home.pointerCursor = {
     enable = true;

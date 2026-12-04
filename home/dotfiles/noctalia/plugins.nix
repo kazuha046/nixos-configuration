@@ -126,7 +126,7 @@
     };
 
     "avivbintangaringga/nix-monitor" = {
-      branch = "nixos-26.05";
+      branch = "nixos-26.11";
     };
 
     "yocraft/web-launcher" = {
