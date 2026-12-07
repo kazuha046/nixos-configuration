@@ -42,6 +42,13 @@ in
       clock = {
         time_format = "{:%I:%M %p}";
       };
+
+      output = {
+        width = 2560;
+        height = 1440;
+        refresh_rate = 199.999;
+        scale = 1.25;
+      };
     };
   };
 }

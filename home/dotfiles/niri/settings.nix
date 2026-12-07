@@ -52,22 +52,23 @@ in
       };
 
       environment = {
-        CLUTTER_BACKEND = "wayland";
-        GDK_BACKEND = "wayland,x11";
-        MOZ_ENABLE_WAYLAND = "1";
         NIXOS_OZONE_WL = "1";
         QT_QPA_PLATFORM = "wayland;xcb";
         QT_QPA_PLATFORMTHEME = "xdgdesktopportal";
         QT_WAYLAND_DISABLE_WINDOWDECORATION = "1";
-        SDL_VIDEODRIVER = "wayland";
-        GDK_CORE_DEVICE_EVENTS = "1";
 
         XCURSOR_THEME = pointer.name;
         XCURSOR_SIZE = toString pointer.size;
       };
 
       outputs = {
-        "eDP-1" = {
+        "DP-1" = {
+          mode = {
+            width = 2560;
+            height = 1440;
+            refresh = 199.999;
+          };
+
           scale = 1.0;
 
           position = {

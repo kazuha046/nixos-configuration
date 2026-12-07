@@ -3,16 +3,22 @@
 {
   programs.virt-manager.enable = true;
 
-  virtualisation.libvirtd = {
-    enable = true;
+  virtualisation = {
+    spiceUSBRedirection.enable = true;
 
-    qemu = {
-      package = pkgs.qemu_kvm;
+    libvirtd = {
+      enable = true;
 
-      runAsRoot = true;
-      swtpm.enable = true;
+      qemu = {
+        package = pkgs.qemu_kvm;
 
-      vhostUserPackages = [ pkgs.virtiofsd ];
+        runAsRoot = true;
+        swtpm.enable = true;
+
+        vhostUserPackages = [ pkgs.virtiofsd ];
+      };
     };
   };
+
+  services.spice-vdagentd.enable = true;
 }

@@ -90,7 +90,7 @@
       };
     in
     {
-      nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.desktop = nixpkgs.lib.nixosSystem {
         inherit system;
 
         specialArgs = {
@@ -122,7 +122,7 @@
             ];
           })
 
-          ./hosts/laptop
+          ./hosts/desktop
 
           home-manager.nixosModules.home-manager
           {

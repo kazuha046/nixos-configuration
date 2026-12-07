@@ -20,21 +20,12 @@
   services.upower.enable = true;
 
   hardware.nvidia = {
-    prime = {
-      offload = {
-        enable = true;
-        enableOffloadCmd = true;
-      };
-
-      amdgpuBusId = "PCI:6:0:0";
-      nvidiaBusId = "PCI:1:0:0";
-    };
-
     modesetting.enable = true;
-    powerManagement.enable = false;
+    
+    powerManagement.enable = true;
     powerManagement.finegrained = false;
 
-    open = false;
+    open = true;
     nvidiaSettings = true;
 
     package = config.boot.kernelPackages.nvidiaPackages.latest;
