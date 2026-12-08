@@ -76,5 +76,14 @@ in
         pkgs.stdenv.cc.cc.lib
       ];
     };
+
+    environment.systemPackages = with pkgs; [
+      sbctl
+      sbsigntool
+      tpm2-tools
+      efibootmgr
+      systemd-boot-cachyos-signed
+      openssl
+    ];
   };
 }
