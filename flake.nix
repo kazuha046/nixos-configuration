@@ -5,7 +5,6 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
-    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     nixcord.url = "github:kaylorben/nixcord";
     handy.url = "github:cjpais/Handy";
     craftapps.url = "github:olafkfreund/nix-craftapps";

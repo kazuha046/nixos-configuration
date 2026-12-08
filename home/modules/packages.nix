@@ -108,7 +108,6 @@
       # Gaming
       steam-run
       gamescope
-      epic-games-launcher
       r2modman
       rimsort
 

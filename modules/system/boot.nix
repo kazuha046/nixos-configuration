@@ -38,15 +38,13 @@ in
       "udev.log_priority=3"
     ];
 
-    extraModulePackages = lib.optionals (config.boot.kernelPackages ? v4l2loopback) [
-      config.boot.kernelPackages.v4l2loopback
-    ];
-
-    extraModprobeConfig = lib.optionalString (config.boot.kernelPackages ? v4l2loopback) ''
+    extraModulePackages = with config.boot.kernelPackages; [ v4l2loopback ];
+    extraModprobeConfig = ''
       options v4l2loopback devices=1 video_nr=1 card_label="OBS Virtual Camera" exclusive_caps=1
     '';
 
-    kernelModules = lib.optionals (config.boot.kernelPackages ? v4l2loopback) [ "v4l2loopback" ] ++ [
+    kernelModules = [
+      "v4l2loopback"
       "nct6775"
       "k10temp"
       "i2c-dev"

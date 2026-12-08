@@ -14,8 +14,6 @@
     ../../modules/system/security.nix
     ../../modules/system/state.nix
     ../../modules/system/environment.nix
-    ../../modules/system/chaotic.nix
-    ../../modules/system/eac.nix
 
     ../../modules/desktop/graphics.nix
     ../../modules/desktop/niri.nix
@@ -29,7 +27,6 @@
     ../../modules/virtualisation/kvm.nix
 
     ../../modules/programs/nix-ld.nix
-    ../../modules/programs/eac-status.nix
     ../../modules/programs/direnv.nix
     ../../modules/programs/throne.nix
     ../../modules/programs/appimage.nix
