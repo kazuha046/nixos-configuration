@@ -14,6 +14,8 @@
     extraPackages = [ pkgs-unstable.libglvnd ];
   };
 
+  hardware.i2c.enable = true;
+
   services.xserver.videoDrivers = [ "nvidia" ];
 
   services.power-profiles-daemon.enable = true;
@@ -21,7 +23,7 @@
 
   hardware.nvidia = {
     modesetting.enable = true;
-    
+
     powerManagement.enable = true;
     powerManagement.finegrained = false;
 

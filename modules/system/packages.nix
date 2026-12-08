@@ -51,6 +51,7 @@
       iw
       zenstates
       coolercontrol.coolercontrol-gui
+      ddcutil
 
       # Security / auth
       polkit

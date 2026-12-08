@@ -18,6 +18,7 @@
       "kvm"
       "video"
       "gamemode"
+      "i2c"
     ];
 
     shell = pkgs-unstable.fish;
