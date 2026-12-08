@@ -10,7 +10,7 @@
       ];
     };
 
-    hostName = "laptop";
+    hostName = "desktop";
 
     firewall = {
       trustedInterfaces = [

@@ -46,6 +46,11 @@
       plymouth
       efibootmgr
       cachix
+      lm_sensors
+      dmidecode
+      iw
+      zenstates
+      coolercontrol.coolercontrol-gui
 
       # Security / auth
       polkit

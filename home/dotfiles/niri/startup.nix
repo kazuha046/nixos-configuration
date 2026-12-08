@@ -73,7 +73,7 @@
       command = [
         "sh"
         "-c"
-        "localsend_app --hidden"
+        "steam-run localsend_app --hidden"
       ];
     }
   ];

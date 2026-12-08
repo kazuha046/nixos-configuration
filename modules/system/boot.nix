@@ -35,8 +35,6 @@ in
       "rd.systemd.show_status=false"
       "rd.udev.log_level=3"
       "udev.log_priority=3"
-      "nvidia_drm.modeset=1"
-      "nvidia_drm.fbdev=1"
     ];
 
     extraModulePackages = with config.boot.kernelPackages; [ v4l2loopback ];
@@ -45,12 +43,11 @@ in
     '';
 
     kernelModules = [
-      "tun"
       "v4l2loopback"
-    ];
-
-    initrd.kernelModules = [
-      "amdgpu"
+      "nct6775"
+      "k10temp"
+      "i2c-dev"
+      "i2c-piix4"
     ];
 
     plymouth = {

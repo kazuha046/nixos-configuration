@@ -33,6 +33,7 @@
     ../../modules/programs/creamlinux.nix
     ../../modules/programs/steam.nix
     ../../modules/programs/aagl.nix
+    ../../modules/programs/coolercontrol.nix
     ../../modules/programs/obs.nix
     ../../modules/programs/koala-clash.nix
     ../../modules/programs/gamemode.nix

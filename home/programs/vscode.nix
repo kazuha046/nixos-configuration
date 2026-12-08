@@ -146,7 +146,7 @@
               };
               options = {
                 nixos = {
-                  expr = "(builtins.getFlake \"\${workspaceFolder}\").nixosConfigurations.laptop.options";
+                  expr = "(builtins.getFlake \"\${workspaceFolder}\").nixosConfigurations.desktop.options";
                 };
 
                 home-manager = {
