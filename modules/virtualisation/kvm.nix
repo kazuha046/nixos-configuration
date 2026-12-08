@@ -3,6 +3,8 @@
 {
   programs.virt-manager.enable = true;
 
+  boot.kernelModules = [ "kvm-amd" ];
+
   virtualisation = {
     spiceUSBRedirection.enable = true;
 

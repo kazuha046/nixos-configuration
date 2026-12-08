@@ -53,11 +53,11 @@
       };
 
       system.monitor = {
-        cpu_freq_activity_threshold = 3.0;
-        cpu_temp_activity_threshold = 70;
-        cpu_temp_critical_threshold = 90;
-        gpu_temp_critical_threshold = 80;
-        gpu_usage_activity_threshold = 10;
+        cpu_freq_activity_threshold = 3.6;
+        cpu_temp_activity_threshold = 65;
+        cpu_temp_critical_threshold = 85;
+        gpu_temp_critical_threshold = 78;
+        gpu_usage_activity_threshold = 15;
         gpu_usage_critical_threshold = 90;
         gpu_vram_activity_threshold = 30;
         net_rx_critical_threshold = 12.0;
@@ -128,10 +128,6 @@
           "discord"
           "com.ayugram.desktop"
         ];
-      };
-
-      battery = {
-        warning_threshold = 20;
       };
 
       control_center = {
@@ -225,7 +221,6 @@
           "network"
           "spacer_5"
           "brightness"
-          "battery"
           "spacer_4"
           "eyecare-widget"
           "spacer_8"

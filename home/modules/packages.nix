@@ -12,7 +12,7 @@
       obsidian
       nixfmt
       nixd
-      jetbrains.datagrip
+      datagrip
       android-studio
       libnotify
       onlyoffice-desktopeditors

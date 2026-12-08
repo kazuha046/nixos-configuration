@@ -13,9 +13,9 @@ let
       }
       ''
         magick ${../../assets/wallpapers/wallpaper-1080p.png} \
-          -resize 1920x1080^ \
+          -resize 2560x1440^ \
           -gravity center \
-          -extent 1920x1080 \
+          -extent 2560x1440 \
           -blur 0x8 \
           -fill '#15121880' \
           -colorize 35 \
@@ -67,7 +67,7 @@ in
         enableEditor = false;
 
         maxGenerations = 10;
-        resolution = "1920x1080x32";
+        resolution = "2560x1440x32";
 
         style = {
           wallpapers = [ limineWallpaper ];
@@ -75,7 +75,7 @@ in
           backdrop = "151218";
 
           interface = {
-            resolution = "1920x1080";
+            resolution = "2560x1440";
             branding = "NixOS  |  Kazuha046";
             brandingColor = "D2BCFD";
             helpColor = "CDC2DB";
