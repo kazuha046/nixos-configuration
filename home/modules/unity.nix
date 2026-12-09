@@ -17,7 +17,7 @@ let
     # Add any extra libraries you want accessible to Rider here
   ];
 
-  rider = pkgs-unstable.jetbrains.rider.overrideAttrs (attrs: {
+  rider = pkgs-unstable.rider.overrideAttrs (attrs: {
     postInstall = ''
       # Wrap rider with extra tools and libraries
       mv $out/bin/rider $out/bin/.rider-toolless
