@@ -38,6 +38,12 @@
         };
       };
 
+      brightness = {
+        enable_ddcutil = true;
+
+        monitor."DP-1".backend = "ddcutil";
+      };
+
       notification = {
         layer = "overlay";
       };

@@ -33,7 +33,7 @@
     ../../modules/programs/ydotool.nix
     ../../modules/programs/creamlinux.nix
     ../../modules/programs/steam.nix
-    ../../modules/programs/aagl.nix
+    ../../modules/programs/anime-games-launcher.nix
     ../../modules/programs/coolercontrol.nix
     ../../modules/programs/obs.nix
     ../../modules/programs/koala-clash.nix

@@ -11,6 +11,7 @@
     noctalia.url = "github:noctalia-dev/noctalia";
     koala-clash.url = "github:kazuha046/koala-clash-nix";
     happ.url = "github:kazuha046/happ-nix";
+    anime-games-launcher.url = "github:an-anime-team/anime-games-launcher";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
@@ -56,11 +57,6 @@
 
     dynamic-drpc-wayland = {
       url = "github:kazuha046/discord-dynamic-status-wayland";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    aagl = {
-      url = "github:ezKEa/aagl-gtk-on-nix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
