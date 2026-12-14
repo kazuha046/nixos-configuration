@@ -1,0 +1,24 @@
+{
+  programs.nvf.settings.vim.luaConfigRC.noctalia-theme = ''
+    vim.opt.rtp:append(vim.fn.expand("~/.config/nvim"))
+
+    local function load_theme()
+      package.loaded["matugen"] = nil
+
+      local ok, matugen = pcall(require, "matugen")
+      
+      if ok and type(matugen.setup) == "function" then
+        matugen.setup()
+      else
+        vim.cmd.colorscheme("habamax")
+      end
+    end
+
+    load_theme()
+
+    vim.api.nvim_create_autocmd("Signal", {
+      pattern = "SIGUSR1",
+      callback = load_theme,
+    })
+  '';
+}

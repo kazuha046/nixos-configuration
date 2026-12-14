@@ -52,7 +52,6 @@
       zenstates
       coolercontrol.coolercontrol-gui
       ddcutil
-      bubblewrap
 
       # Security / auth
       polkit

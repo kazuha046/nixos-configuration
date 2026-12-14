@@ -35,6 +35,7 @@ in
       "rd.systemd.show_status=false"
       "rd.udev.log_level=3"
       "udev.log_priority=3"
+      "transparent_hugepage_tmpfs=advise"
     ];
 
     extraModulePackages = with config.boot.kernelPackages; [ v4l2loopback ];

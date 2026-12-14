@@ -32,7 +32,6 @@
     ./programs/lsd.nix
     ./programs/fastfetch.nix
     ./programs/obs.nix
-    ./programs/nvim.nix
     ./programs/fzf.nix
     ./programs/easy-effects.nix
     ./programs/librewolf.nix
@@ -41,6 +40,7 @@
 
     ./dotfiles/noctalia/default.nix
     ./dotfiles/niri/default.nix
+    ./dotfiles/nvim/default.nix
   ];
 
   home.username = "mrkir";

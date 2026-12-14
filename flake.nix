@@ -12,6 +12,7 @@
     koala-clash.url = "github:kazuha046/koala-clash-nix";
     happ.url = "github:kazuha046/happ-nix";
     anime-games-launcher.url = "github:an-anime-team/anime-games-launcher";
+    nvf.url = "github:notashelf/nvf";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
