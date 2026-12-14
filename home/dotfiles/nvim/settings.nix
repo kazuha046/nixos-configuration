@@ -20,24 +20,42 @@
       options = {
         tabstop = 4;
         shiftwidth = 4;
-
+        softtabstop = 4;
         expandtab = true;
-        number = true;
-        termguicolors = true;
-        cursorline = true;
+        smartindent = true;
 
+        number = true;
+        relativenumber = false;
+        cursorline = true;
+        termguicolors = true;
         signcolumn = "yes";
+        wrap = false;
+        scrolloff = 8;
+        sidescrolloff = 8;
+
+        splitbelow = true;
+        splitright = true;
+
+        ignorecase = true;
+        smartcase = true;
+
+        updatetime = 250;
+        timeoutlen = 300;
+
+        undofile = true;
+        swapfile = false;
+        clipboard = "unnamedplus";
+        mouse = "a";
+
+        guifont = "JetBrainsMono Nerd Font:h14";
 
         fillchars = {
           eob = " ";
         };
-
-        relativenumber = false;
       };
 
       lsp = {
         enable = true;
-
         formatOnSave = true;
         inlayHints.enable = true;
       };
