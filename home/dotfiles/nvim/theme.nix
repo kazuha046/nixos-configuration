@@ -6,9 +6,13 @@
       package.loaded["matugen"] = nil
 
       local ok, matugen = pcall(require, "matugen")
-      
+
       if ok and type(matugen.setup) == "function" then
-        matugen.setup()
+        local setup_ok, err = pcall(matugen.setup)
+        if not setup_ok then
+          vim.notify("matugen theme failed: " .. tostring(err), vim.log.levels.WARN)
+          vim.cmd.colorscheme("habamax")
+        end
       else
         vim.cmd.colorscheme("habamax")
       end

@@ -113,7 +113,38 @@
         mode = "n";
         silent = true;
         desc = "Close buffer";
-        action = "<cmd>bdelete<cr>";
+        lua = true;
+        action = ''
+          function()
+            local buf = vim.api.nvim_get_current_buf()
+
+            if vim.api.nvim_get_option_value("modified", { buf = buf }) then
+              vim.notify("Buffer has unsaved changes, save it first", vim.log.levels.WARN)
+              return
+            end
+
+            local listed = {}
+            for _, b in ipairs(vim.api.nvim_list_bufs()) do
+              if vim.fn.buflisted(b) == 1 then
+                table.insert(listed, b)
+              end
+            end
+
+            -- Normal case: just delete this buffer.
+            if #listed > 1 then
+              vim.cmd("bdelete")
+              return
+            end
+
+            -- Last listed buffer: replace it with an unlisted scratch buffer
+            -- so Neovim does not exit when the empty buffer is closed.
+            local scratch = vim.api.nvim_create_buf(false, true)
+            vim.api.nvim_set_option_value("buftype", "nofile", { buf = scratch })
+            vim.api.nvim_set_option_value("bufhidden", "hide", { buf = scratch })
+            vim.api.nvim_win_set_buf(0, scratch)
+            vim.api.nvim_buf_delete(buf, { force = true })
+          end
+        '';
       }
       {
         key = "<leader>la";

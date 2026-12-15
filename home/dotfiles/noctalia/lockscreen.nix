@@ -1,4 +1,6 @@
 {
+  programs.noctalia.settings.lockscreen.blurred_desktop = true;
+
   programs.noctalia.settings.lockscreen_widgets = {
     enabled = true;
     schema_version = 2;

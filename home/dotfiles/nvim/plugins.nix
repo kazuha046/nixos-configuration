@@ -35,6 +35,19 @@
       };
     };
 
+    autopairs.nvim-autopairs = {
+      enable = true;
+
+      setupOpts = {
+        check_ts = true;
+        disable_filetype = [
+          "TelescopePrompt"
+          "vim"
+          "neo-tree"
+        ];
+      };
+    };
+
     autocomplete.nvim-cmp = {
       enable = true;
 
@@ -180,6 +193,7 @@
     };
 
     extraPlugins = {
+      base16.package = pkgs.vimPlugins.base16-nvim;
       friendly-snippets.package = pkgs.vimPlugins.friendly-snippets;
 
       persistence = {
@@ -234,13 +248,6 @@
           require("luasnip.loaders.from_vscode").lazy_load()
         end)
       end
-
-      vim.diagnostic.config({
-        float = { border = "rounded" },
-        virtual_text = { spacing = 2, prefix = "●" },
-        
-        severity_sort = true,
-      })
     '';
   };
 }

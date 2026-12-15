@@ -21,32 +21,31 @@
         tabstop = 4;
         shiftwidth = 4;
         softtabstop = 4;
-        expandtab = true;
-        smartindent = true;
 
-        number = true;
-        relativenumber = false;
-        cursorline = true;
-        termguicolors = true;
-        signcolumn = "yes";
-        wrap = false;
         scrolloff = 8;
         sidescrolloff = 8;
 
+        expandtab = true;
+        smartindent = true;
+        number = true;
+        cursorline = true;
+        termguicolors = true;
         splitbelow = true;
         splitright = true;
-
         ignorecase = true;
         smartcase = true;
+        undofile = true;
+
+        swapfile = false;
+        relativenumber = false;
+        wrap = false;
 
         updatetime = 250;
         timeoutlen = 300;
 
-        undofile = true;
-        swapfile = false;
         clipboard = "unnamedplus";
         mouse = "a";
-
+        signcolumn = "yes";
         guifont = "JetBrainsMono Nerd Font:h14";
 
         fillchars = {
@@ -54,10 +53,44 @@
         };
       };
 
+      diagnostics = {
+        enable = true;
+
+        config = {
+          underline = true;
+
+          virtual_text = {
+            spacing = 2;
+            prefix = "●";
+          };
+
+          signs = true;
+          severity_sort = true;
+          update_in_insert = true;
+
+          float = {
+            border = "rounded";
+            source = "if_many";
+          };
+        };
+      };
+
       lsp = {
         enable = true;
+
         formatOnSave = true;
         inlayHints.enable = true;
+
+        servers.rust-analyzer.settings = {
+          "rust-analyzer" = {
+            cargo.features = "all";
+            check.command = "clippy";
+
+            checkOnSave = true;
+            procMacro.enable = true;
+            diagnostics.enable = true;
+          };
+        };
       };
 
       languages = {
