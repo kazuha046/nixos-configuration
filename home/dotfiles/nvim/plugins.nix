@@ -15,6 +15,16 @@
       globalStyle = "rounded";
     };
 
+    utility.surround = {
+      enable = true;
+      useVendoredKeybindings = false;
+    };
+
+    comments.comment-nvim = {
+      enable = true;
+      setupOpts.mappings.basic = true;
+    };
+
     filetree.neo-tree = {
       enable = true;
 
