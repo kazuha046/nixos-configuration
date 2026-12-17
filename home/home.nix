@@ -9,6 +9,8 @@
     inputs.nixcord.homeModules.nixcord
     inputs.handy.homeManagerModules.default
     inputs.kazuha-bot.homeManagerModules.default
+    inputs.nvf.homeModules.default
+    inputs.porthole.homeManagerModules.default
 
     ./modules/packages.nix
     ./modules/desktop.nix
@@ -37,6 +39,7 @@
     ./programs/librewolf.nix
     ./programs/cordial.nix
     ./programs/bot.nix
+    ./programs/porthole.nix
 
     ./dotfiles/noctalia/default.nix
     ./dotfiles/niri/default.nix

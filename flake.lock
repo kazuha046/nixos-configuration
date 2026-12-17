@@ -589,6 +589,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_10": {
+      "locked": {
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1795234589,
@@ -766,6 +782,24 @@
         "type": "github"
       }
     },
+    "porthole": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_10"
+      },
+      "locked": {
+        "lastModified": 1797468484,
+        "narHash": "sha256-U5mHetcaXixjKWMy6Dl7ontYa1wq2kNWBYlQaoHFwJs=",
+        "owner": "kazuha046",
+        "repo": "porthole-nix",
+        "rev": "699bf547acee1779c950e33e42e979a4afd9a331",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kazuha046",
+        "repo": "porthole-nix",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "anime-games-launcher": "anime-games-launcher",
@@ -786,6 +820,7 @@
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
         "nvf": "nvf",
+        "porthole": "porthole",
         "spicetify-nix": "spicetify-nix"
       }
     },

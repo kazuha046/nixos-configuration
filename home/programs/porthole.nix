@@ -1,0 +1,3 @@
+{
+  programs.porthole.enable = true;
+}
