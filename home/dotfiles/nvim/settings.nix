@@ -100,6 +100,9 @@
             crates-nvim.enable = true;
           };
         };
+
+        wgsl.enable = true;
+        glsl.enable = true;
       };
     };
   };

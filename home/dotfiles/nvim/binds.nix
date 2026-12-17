@@ -1,19 +1,5 @@
 {
   programs.nvf.settings.vim = {
-    binds.whichKey = {
-      enable = true;
-
-      register = {
-        "<leader>f" = "+Find";
-        "<leader>S" = "+Session";
-        "<leader>t" = "+Terminal";
-        "<leader>b" = "+Buffers";
-        "<leader>l" = "+LSP";
-        "<leader>g" = "+Git";
-        "<leader>r" = "+Rust";
-      };
-    };
-
     keymaps = [
       {
         key = "<leader>e";
@@ -137,8 +123,8 @@
               return
             end
 
-            -- Last listed buffer: replace it with an unlisted scratch buffer
-            -- so Neovim does not exit when the empty buffer is closed.
+            -- Last listed buffer: swap in an unlisted scratch buffer first so
+            -- Neovim does not exit when the final file buffer is closed.
             local scratch = vim.api.nvim_create_buf(false, true)
             vim.api.nvim_set_option_value("buftype", "nofile", { buf = scratch })
             vim.api.nvim_set_option_value("bufhidden", "hide", { buf = scratch })
@@ -146,27 +132,6 @@
             vim.api.nvim_buf_delete(buf, { force = true })
           end
         '';
-      }
-      {
-        key = "<leader>la";
-        mode = "n";
-        silent = true;
-        desc = "Code Action";
-        action = "<cmd>lua vim.lsp.buf.code_action()<cr>";
-      }
-      {
-        key = "<leader>lr";
-        mode = "n";
-        silent = true;
-        desc = "Rename symbol";
-        action = "<cmd>lua vim.lsp.buf.rename()<cr>";
-      }
-      {
-        key = "<leader>ld";
-        mode = "n";
-        silent = true;
-        desc = "Line diagnostics";
-        action = "<cmd>lua vim.diagnostic.open_float()<cr>";
       }
       {
         key = "<leader>Ss";
@@ -190,56 +155,7 @@
         action = ''<cmd>lua require("persistence").stop()<cr>'';
       }
 
-      # --- LSP navigation aliases (nvf already has <leader>l* variants) ---
-      {
-        key = "gd";
-        mode = "n";
-        silent = true;
-        desc = "Go to definition [LSP]";
-        action = "<cmd>lua vim.lsp.buf.definition()<cr>";
-      }
-      {
-        key = "gD";
-        mode = "n";
-        silent = true;
-        desc = "Go to declaration [LSP]";
-        action = "<cmd>lua vim.lsp.buf.declaration()<cr>";
-      }
-      {
-        key = "gr";
-        mode = "n";
-        silent = true;
-        desc = "References [LSP]";
-        action = "<cmd>lua vim.lsp.buf.references()<cr>";
-      }
-      {
-        key = "gi";
-        mode = "n";
-        silent = true;
-        desc = "Implementations [LSP]";
-        action = "<cmd>lua vim.lsp.buf.implementation()<cr>";
-      }
-      {
-        key = "K";
-        mode = "n";
-        silent = true;
-        desc = "Hover [LSP]";
-        action = "<cmd>lua vim.lsp.buf.hover()<cr>";
-      }
-      {
-        key = "]d";
-        mode = "n";
-        silent = true;
-        desc = "Next diagnostic";
-        action = "<cmd>lua vim.diagnostic.goto_next()<cr>";
-      }
-      {
-        key = "[d";
-        mode = "n";
-        silent = true;
-        desc = "Previous diagnostic";
-        action = "<cmd>lua vim.diagnostic.goto_prev()<cr>";
-      }
+      # LSP navigation is provided by nvf's LSP module (<leader>lg*/lh/ln/la/lf etc.).
 
       # --- Telescope extras ---
       {
@@ -394,31 +310,7 @@
         action = "<cmd>split<cr>";
       }
 
-      # --- Rust helpers ---
-      {
-        key = "<leader>rc";
-        mode = "n";
-        silent = true;
-        desc = "Crates";
-        lua = true;
-        action = ''
-          function()
-            local ok, crates = pcall(require, "crates")
-            if ok then
-              crates.show()
-            else
-              vim.notify("crates.nvim is not available here", vim.log.levels.WARN)
-            end
-          end
-        '';
-      }
-      {
-        key = "<leader>rC";
-        mode = "n";
-        silent = true;
-        desc = "Reload Cargo workspace";
-        action = "<cmd>LspCargoReload<cr>";
-      }
+
 
       # --- Editing / visual helpers ---
       {
