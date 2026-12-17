@@ -1,76 +1,76 @@
 { config, ... }:
 
+let
+  equicordConfigDir = config.programs.nixcord.discord.phoenix.equicord.configDir;
+in
 {
-  home.file.".config/Equicord/settings/quickCss.css".source =
+  home.file."${equicordConfigDir}/settings/quickCss.css".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/Equicord/themes/noctalia-material.theme.css";
 
   programs.nixcord = {
     enable = true;
 
-    discord.electron = {
+    discord.phoenix = {
       enable = true;
+
       clientMod = "equicord";
+
+      equicord.settings = {
+        useQuickCss = true;
+      };
     };
 
-    config = {
-      useQuickCss = true;
-      frameless = true;
+    config.plugins.equicordPhoenix = {
+      betterGifPicker.enable = true;
+      betterRoleContext.enable = true;
+      betterSessions.enable = true;
+      betterSettings.enable = true;
+      callTimer.enable = true;
+      clearUrls.enable = true;
+      clientTheme.enable = true;
+      colorSighted.enable = true;
+      copyEmojiMarkdown.enable = true;
+      copyFileContents.enable = true;
+      copyUserUrls.enable = true;
+      crashHandler.enable = true;
+      customRpc.enable = true;
+      fakeNitro.enable = true;
+      favoriteEmojiFirst.enable = true;
+      fixImagesQuality.enable = true;
+      fixSpotifyEmbeds.enable = true;
+      gameActivityToggle.enable = true;
+      imageZoom.enable = true;
+      mediaPlaybackSpeed.enable = true;
+      memberCount.enable = true;
+      messageClickActions.enable = true;
+      messageLatency.enable = true;
+      noReplyMention.enable = true;
+      openInApp.enable = true;
+      permissionsViewer.enable = true;
+      platformIndicators.enable = true;
+      readAllNotificationsButton.enable = true;
+      relationshipNotifier.enable = true;
+      reverseImageSearch.enable = true;
+      reviewDb.enable = true;
+      roleColorEverywhere.enable = true;
+      serverInfo.enable = true;
+      serverListIndicators.enable = true;
+      shikiCodeblocks.enable = true;
+      showBadgesInChat.enable = true;
+      showConnections.enable = true;
+      themeAttributes.enable = true;
+      typingIndicator.enable = true;
+      userMessagesPronouns.enable = true;
+      viewIcons.enable = true;
+      voiceChatDoubleClick.enable = true;
+      voiceDownload.enable = true;
+      voiceMessages.enable = true;
+      volumeBooster.enable = true;
+      whoReacted.enable = true;
 
-      plugins = {
-        openInApp.enable = true;
-        betterGifPicker.enable = true;
-        callTimer.enable = true;
-        clearUrls.enable = true;
-        fakeNitro.enable = true;
-        favoriteEmojiFirst.enable = true;
-        fixImagesQuality.enable = true;
-        fixSpotifyEmbeds.enable = true;
-        imageZoom.enable = true;
-        messageClickActions.enable = true;
-        noReplyMention.enable = true;
-        platformIndicators.enable = true;
-        readAllNotificationsButton.enable = true;
-        relationshipNotifier.enable = true;
-        serverInfo.enable = true;
-        showConnections.enable = true;
-        typingIndicator.enable = true;
-        viewIcons.enable = true;
-        voiceDownload.enable = true;
-        themeAttributes.enable = true;
-        colorSighted.enable = true;
-        roleColorEverywhere.enable = true;
-        memberCount.enable = true;
-        serverListIndicators.enable = true;
-        betterRoleContext.enable = true;
-        betterSettings.enable = true;
-        copyFileContents.enable = true;
-        copyEmojiMarkdown.enable = true;
-        reverseImageSearch.enable = true;
-        voiceMessages.enable = true;
-        volumeBooster.enable = true;
-        voiceChatDoubleClick.enable = true;
-        webScreenShareFixes.enable = true;
-        mediaPlaybackSpeed.enable = true;
-        permissionsViewer.enable = true;
-        whoReacted.enable = true;
-        userMessagesPronouns.enable = true;
-        copyUserUrls.enable = true;
-        reviewDb.enable = true;
-        shikiCodeblocks.enable = true;
-        crashHandler.enable = true;
-        gameActivityToggle.enable = true;
-        clientTheme.enable = true;
-        customRpc.enable = true;
-        betterSessions.enable = true;
-        showBadgesInChat.enable = true;
-        messageLatency.enable = true;
-
-        translatePlus = {
-          enable = true;
-          target = "ru";
-        };
-
-        noTrack.enable = false;
+      translatePlus = {
+        enable = true;
+        target = "ru";
       };
     };
   };

@@ -41,7 +41,7 @@
       command = [
         "sh"
         "-c"
-        "sleep 5 && discord --start-minimized"
+        "sleep 5 && discord-phoenix --start-minimized"
       ];
     }
     {

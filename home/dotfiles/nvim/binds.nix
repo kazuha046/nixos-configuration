@@ -1,5 +1,16 @@
 {
   programs.nvf.settings.vim = {
+    binds.whichKey = {
+      enable = true;
+      register = {
+        "<leader>f" = "+Find";
+        "<leader>S" = "+Session";
+        "<leader>t" = "+Terminal";
+        "<leader>b" = "+Buffers";
+        "<leader>g" = "+Git";
+      };
+    };
+
     keymaps = [
       {
         key = "<leader>e";
