@@ -1,8 +1,11 @@
-{ config, ... }:
+{ lib, ... }:
 
 {
-  home.file.".config/Equicord/settings/quickCss.css".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/Equicord/themes/noctalia-material.theme.css";
+  home.activation.equicord-quickcss = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    install -m 0644 \
+      "$HOME/.config/Equicord/themes/noctalia-material.theme.css" \
+      "$HOME/.config/Equicord/settings/quickCss.css"
+  '';
 
   programs.nixcord = {
     enable = true;
