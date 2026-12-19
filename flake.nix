@@ -52,6 +52,11 @@
       flake = false;
     };
 
+    cordial = {
+      url = "git+https://github.com/luohoa97/cordial?submodules=1";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     kazuha-bot = {
       url = "github:kazuha046/Kazuha7777Bot";
       inputs.nixpkgs.follows = "nixpkgs";
