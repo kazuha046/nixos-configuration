@@ -143,12 +143,7 @@
           { app-id = "nm-connection-editor"; }
           { app-id = "blueman-manager"; }
           { app-id = "org.pulseaudio.pavucontrol"; }
-        ];
 
-        open-floating = true;
-      }
-      {
-        matches = [
           { title = "Progress"; }
           { title = "File Operations"; }
           { title = "Copying"; }
@@ -163,6 +158,16 @@
         ];
 
         open-floating = true;
+      }
+      {
+        matches = [
+          { app-id = "org.pulseaudio.pavucontrol"; }
+        ];
+
+        open-floating = true;
+
+        default-column-width.fixed = 1200;
+        default-window-height.fixed = 800;
       }
       {
         matches = [
