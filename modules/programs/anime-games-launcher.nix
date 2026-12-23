@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   pkgs-unstable,
   lib,
@@ -6,7 +7,8 @@
 }:
 
 let
-  agl-pkg = inputs.anime-games-launcher.packages.${pkgs-unstable.stdenv.hostPlatform.system}.default;
+
+  agl-pkg = config.programs.anime-games-launcher.package;
 
   agl-wrapped = pkgs-unstable.writeShellScriptBin "anime-games-launcher" ''
     cd "$HOME" || exit 1
