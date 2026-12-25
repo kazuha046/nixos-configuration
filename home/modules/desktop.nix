@@ -20,6 +20,10 @@
       size = 24;
     };
 
+    gtk4.extraConfig = {
+      "gtk-xft-dpi" = 96 * 1024;
+    };
+
     gtk3.bookmarks = [
       "file://${config.home.homeDirectory}/Downloads"
       "file:///mnt/storage/Documents"

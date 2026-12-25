@@ -79,8 +79,26 @@
     let
       system = "x86_64-linux";
 
+      # Vendored steamfiles reports 0.1.4, nixpkgs hardcodes 1.17.4
+      rimsortOverlay = final: prev: {
+        rimsort = final.callPackage ./overlays/rimsort.nix { };
+      };
+
+      # cargo 1.100 changed build script OUT_DIR layout (nixpkgs PR #607267).
+      # Only needed on pkgs-unstable; nixos-26.11 still ships cargo 1.99.1.
+      missionCenterCargo110Fix = final: prev: {
+        mission-center = prev.mission-center.overrideAttrs (old: {
+          postPatch = prev.lib.replaceStrings
+            [ "$SRC_DIR/build/subprojects/magpie/src/debug/build/native/nvtop-src" ]
+            [ "$SRC_DIR/build/subprojects/magpie/src/debug/build/magpie-platform-linux/native/nvtop-src" ]
+            old.postPatch;
+        });
+      };
+
       pkgs-unstable = import nixpkgs-unstable {
         inherit system;
+
+        overlays = [ rimsortOverlay missionCenterCargo110Fix ];
 
         config = {
           allowUnfree = true;
@@ -117,6 +135,8 @@
               inputs.mac-style-plymouth.overlays.default
               inputs.niri.overlays.niri
               inputs.koala-clash.overlays.default
+
+              rimsortOverlay
 
               (final: prev: {
                 unstable = pkgs-unstable;
