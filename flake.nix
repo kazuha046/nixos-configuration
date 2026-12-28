@@ -88,17 +88,21 @@
       # Only needed on pkgs-unstable; nixos-26.11 still ships cargo 1.99.1.
       missionCenterCargo110Fix = final: prev: {
         mission-center = prev.mission-center.overrideAttrs (old: {
-          postPatch = prev.lib.replaceStrings
-            [ "$SRC_DIR/build/subprojects/magpie/src/debug/build/native/nvtop-src" ]
-            [ "$SRC_DIR/build/subprojects/magpie/src/debug/build/magpie-platform-linux/native/nvtop-src" ]
-            old.postPatch;
+          postPatch =
+            prev.lib.replaceStrings
+              [ "$SRC_DIR/build/subprojects/magpie/src/debug/build/native/nvtop-src" ]
+              [ "$SRC_DIR/build/subprojects/magpie/src/debug/build/magpie-platform-linux/native/nvtop-src" ]
+              old.postPatch;
         });
       };
 
       pkgs-unstable = import nixpkgs-unstable {
         inherit system;
 
-        overlays = [ rimsortOverlay missionCenterCargo110Fix ];
+        overlays = [
+          rimsortOverlay
+          missionCenterCargo110Fix
+        ];
 
         config = {
           allowUnfree = true;
