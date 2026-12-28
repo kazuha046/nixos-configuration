@@ -49,6 +49,7 @@
       lm_sensors
       dmidecode
       iw
+      nftables
       zenstates
       coolercontrol.coolercontrol-gui
       ddcutil

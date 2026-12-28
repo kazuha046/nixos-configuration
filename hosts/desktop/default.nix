@@ -46,5 +46,6 @@
     ../../modules/services/pipewire.nix
     ../../modules/services/printer.nix
     ../../modules/services/happ.nix
+    ../../modules/services/zapret.nix
   ];
 }

@@ -57,6 +57,11 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
+    zapret-rust = {
+      url = "github:Sergeydigl3/zapret-discord-youtube-rust";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
+
     kazuha-bot = {
       url = "github:kazuha046/Kazuha7777Bot";
       inputs.nixpkgs.follows = "nixpkgs";
