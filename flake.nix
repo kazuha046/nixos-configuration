@@ -14,6 +14,7 @@
     anime-games-launcher.url = "github:an-anime-team/anime-games-launcher";
     nvf.url = "github:notashelf/nvf";
     porthole.url = "github:kazuha046/porthole-nix";
+    tg-ws-proxy.url = "github:pialtor/tg-ws-proxy-flake";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";

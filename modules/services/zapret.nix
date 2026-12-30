@@ -9,7 +9,7 @@
     enable = true;
 
     interface = "any";
-    strategy = "general_nix1";
+    strategy = "general_nix1.bat";
     backend = "nftables";
     gamefilterTcp = true;
     gamefilterUdp = true;

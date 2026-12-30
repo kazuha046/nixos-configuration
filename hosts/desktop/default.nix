@@ -47,5 +47,6 @@
     ../../modules/services/printer.nix
     ../../modules/services/happ.nix
     ../../modules/services/zapret.nix
+    ../../modules/services/tg-ws-proxy.nix
   ];
 }
