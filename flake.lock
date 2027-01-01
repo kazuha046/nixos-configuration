@@ -389,6 +389,28 @@
         "type": "github"
       }
     },
+    "home-manager_3": {
+      "inputs": {
+        "nixpkgs": [
+          "pwsp",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798732879,
+        "narHash": "sha256-KfJZkyUMtOu1ktSzQ5/lIkfHbPC+oCgNRpyiIbhRy8c=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "0a8b6a3c81b1f10d5a1647229df97e0fbf57a421",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "release-26.11",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
     "import-tree": {
       "locked": {
         "lastModified": 1763762820,
@@ -482,7 +504,7 @@
     "naersk": {
       "inputs": {
         "fenix": "fenix",
-        "nixpkgs": "nixpkgs_12"
+        "nixpkgs": "nixpkgs_13"
       },
       "locked": {
         "lastModified": 1782220280,
@@ -708,6 +730,22 @@
     },
     "nixpkgs_11": {
       "locked": {
+        "lastModified": 1798703951,
+        "narHash": "sha256-nQAwnpTmcUIDa69zhFZA75nCjxIBDa08l4Eq1ZQAhQ0=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "32495c760d5d963a175b0048d9447612acc3574f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-26.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_12": {
+      "locked": {
         "lastModified": 1775710090,
         "narHash": "sha256-ar3rofg+awPB8QXDaFJhJ2jJhu+KqN/PRCXeyuXR76E=",
         "owner": "NixOS",
@@ -722,7 +760,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_12": {
+    "nixpkgs_13": {
       "locked": {
         "lastModified": 1752077645,
         "narHash": "sha256-HM791ZQtXV93xtCY+ZxG1REzhQenSQO020cu6rHtAPk=",
@@ -933,6 +971,25 @@
         "type": "github"
       }
     },
+    "pwsp": {
+      "inputs": {
+        "home-manager": "home-manager_3",
+        "nixpkgs": "nixpkgs_11"
+      },
+      "locked": {
+        "lastModified": 1798832995,
+        "narHash": "sha256-5Ua8nlkCokXQ8wAKX7mVT32T5tvpwx2BkT6lnGTLliw=",
+        "owner": "kazuha046",
+        "repo": "pwsp-nix",
+        "rev": "29358133114bb965746f70377fc0e83df7d663f4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kazuha046",
+        "repo": "pwsp-nix",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "anime-games-launcher": "anime-games-launcher",
@@ -955,6 +1012,7 @@
         "noctalia-greeter": "noctalia-greeter",
         "nvf": "nvf",
         "porthole": "porthole",
+        "pwsp": "pwsp",
         "spicetify-nix": "spicetify-nix",
         "tg-ws-proxy": "tg-ws-proxy",
         "zapret-rust": "zapret-rust"
@@ -1141,7 +1199,7 @@
     },
     "tg-ws-proxy": {
       "inputs": {
-        "nixpkgs": "nixpkgs_11",
+        "nixpkgs": "nixpkgs_12",
         "tg-ws-proxy-src": "tg-ws-proxy-src"
       },
       "locked": {

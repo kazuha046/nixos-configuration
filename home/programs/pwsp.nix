@@ -4,9 +4,11 @@
     daemon.enable = true;
 
     settings.daemon = {
+      defaultInputName = "easyeffects_source";
+      defaultOutputName = "easyeffects_sink";
       defaultMicVolume = 1.0;
       defaultMonitoringVolume = 0.3;
-      hotkeyBackend = "Auto";
+      hotkeyBackend = "Evdev";
     };
 
     settings.gui = {
