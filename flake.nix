@@ -15,6 +15,7 @@
     nvf.url = "github:notashelf/nvf";
     porthole.url = "github:kazuha046/porthole-nix";
     tg-ws-proxy.url = "github:pialtor/tg-ws-proxy-flake";
+    pwsp.url = "github:kazuha046/pwsp-nix";
 
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
@@ -90,24 +91,11 @@
         rimsort = final.callPackage ./overlays/rimsort.nix { };
       };
 
-      # cargo 1.100 changed build script OUT_DIR layout (nixpkgs PR #607267).
-      # Only needed on pkgs-unstable; nixos-26.11 still ships cargo 1.99.1.
-      missionCenterCargo110Fix = final: prev: {
-        mission-center = prev.mission-center.overrideAttrs (old: {
-          postPatch =
-            prev.lib.replaceStrings
-              [ "$SRC_DIR/build/subprojects/magpie/src/debug/build/native/nvtop-src" ]
-              [ "$SRC_DIR/build/subprojects/magpie/src/debug/build/magpie-platform-linux/native/nvtop-src" ]
-              old.postPatch;
-        });
-      };
-
       pkgs-unstable = import nixpkgs-unstable {
         inherit system;
 
         overlays = [
           rimsortOverlay
-          missionCenterCargo110Fix
         ];
 
         config = {

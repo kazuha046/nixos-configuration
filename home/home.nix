@@ -11,6 +11,7 @@
     inputs.kazuha-bot.homeManagerModules.default
     inputs.nvf.homeModules.default
     inputs.porthole.homeManagerModules.default
+    inputs.pwsp.homeManagerModules.default
 
     ./modules/packages.nix
     ./modules/desktop.nix
@@ -40,6 +41,7 @@
     ./programs/cordial.nix
     ./programs/bot.nix
     ./programs/porthole.nix
+    ./programs/pwsp.nix
 
     ./dotfiles/noctalia/default.nix
     ./dotfiles/niri/default.nix

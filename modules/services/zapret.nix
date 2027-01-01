@@ -9,11 +9,9 @@
     enable = true;
 
     interface = "any";
-    strategy = "general_nix1.bat";
+    strategy = "general (ALT10).bat";
     backend = "nftables";
     gamefilterTcp = true;
     gamefilterUdp = true;
   };
-
-  systemd.services.zapret-rust.wantedBy = [ "multi-user.target" ];
 }
